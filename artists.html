@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Artists — pulse / / zero records</title>
+  <meta name="description" content="The roster: a curated collective of musicians, producers and songwriters pushing indie rock, dream pop and bedroom lo-fi.">
+  <meta name="theme-color" content="#111111">
+  <meta property="og:title" content="Artists — pulse / / zero records">
+  <meta property="og:description" content="The roster: a curated collective of musicians, producers and songwriters pushing indie rock, dream pop and bedroom lo-fi.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.ico">
+  <link rel="preload" href="assets/fonts/manrope-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    /* Set the saved/system colour theme before first paint so there is no flash. */
+    try {
+      var t = localStorage.getItem('theme') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-title" href="index.html" rel="home">pulse / / zero records</a>
+
+      <div class="site-header__actions">
+        <nav class="site-nav" aria-label="Main navigation" data-open="false">
+          <button class="site-nav__toggle" type="button" aria-controls="site-nav-links" aria-expanded="false">Menu</button>
+          <ul class="site-nav__links" id="site-nav-links">
+          <li><a href="tour.html">Tour</a></li>
+          <li><a href="artists.html" aria-current="page">Artists</a></li>
+          <li><a href="releases.html">Releases</a></li>
+          <li><a href="about.html">About</a></li>
+          </ul>
+        </nav>
+        <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Dark mode">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <h1 class="sr-only">Artists</h1>
+
+    <section class="band" aria-label="Artist roster">
+      <div class="band__inner band__inner--wide">
+        <p class="page-intro">Discover the architects behind the pulse / / zero sound. A curated collective of musicians, producers, and songwriters pushing the frontiers of indie rock, dream pop, and bedroom lo-fi.</p>
+      <div class="tools">
+        <input class="tools__search" id="artist-search" type="search" placeholder="Search artists…"
+               aria-label="Search artists" autocomplete="off" data-filter data-filter-label="artist">
+        <p class="tools__count" id="artist-search-count" aria-live="polite">8 artists</p>
+      </div>
+      <p class="tools__empty" id="artist-search-empty">No artists match that search.</p>
+      </div>
+
+      <ul class="band__inner artist-grid">
+        <li class="artist" data-filter-item>
+          <h3 class="artist__name"><a href="https://linktr.ee/tame.impala">Tame Impala</a></h3>
+          <p class="artist__blurb">Psychedelic synth-rock &amp; multi-layered soundscapes</p>
+          <figure class="photo">
+            <button class="photo__button" type="button" data-lightbox aria-label="Enlarge photo of Tame Impala">
+              <img src="assets/img/tame-impala.jpg" width="452" height="678" alt="Portrait of Tame Impala">
+            </button>
+          </figure>
+        </li>
+        <li class="artist" data-filter-item>
+          <h3 class="artist__name"><a href="https://linktr.ee/PhoebeBridgers">Phoebe Bridgers</a></h3>
+          <p class="artist__blurb">Raw, intimate folk-rock &amp; devastating lyricism</p>
+          <figure class="photo">
+            <button class="photo__button" type="button" data-lightbox aria-label="Enlarge photo of Phoebe Bridgers">
+              <img src="assets/img/phoebe-bridgers.jpg" width="495" height="619" alt="Portrait of Phoebe Bridgers">
+            </button>
+          </figure>
+        </li>
+        <li class="artist" data-filter-item>
+          <h3 class="artist__name"><a href="https://www.arcticmonkeys.com/">Arctic Monkeys</a></h3>
+          <p class="artist__blurb">Sharp garage-rock riffs &amp; cinematic lounge grooves</p>
+          <figure class="photo">
+            <button class="photo__button" type="button" data-lightbox aria-label="Enlarge photo of Arctic Monkeys">
+              <img src="assets/img/arctic-monkeys.jpg" width="529" height="658" alt="Portrait of Arctic Monkeys">
+            </button>
+          </figure>
+        </li>
+        <li class="artist" data-filter-item>
+          <h3 class="artist__name"><a href="https://linktr.ee/clairo">Clairo</a></h3>
+          <p class="artist__blurb">Soft-spoken bedroom pop &amp; warm analog textures</p>
+          <figure class="photo">
+            <button class="photo__button" type="button" data-lightbox aria-label="Enlarge photo of Clairo">
+              <img src="assets/img/clairo.jpg" width="900" height="1347" alt="Portrait of Clairo">
+            </button>
+          </figure>
+        </li>
+        <li class="artist" data-filter-item>
+          <h3 class="artist__name"><a href="https://the1975.com/">The 1975</a></h3>
+          <p class="artist__blurb">Genre-bending synth-pop &amp; sharp cultural satire</p>
+          <figure class="photo">
+            <button class="photo__button" type="button" data-lightbox aria-label="Enlarge photo of The 1975">
+              <img src="assets/img/the-1975.jpg" width="800" height="1066" loading="lazy" alt="Portrait of The 1975">
+            </button>
+          </figure>
+        </li>
+        <li class="artist" data-filter-item>
+          <h3 class="artist__name"><a href="https://www.macdemarco.com/">Mac DeMarco</a></h3>
+          <p class="artist__blurb">Laid-back lo-fi &amp; breezy jangle-pop</p>
+          <figure class="photo">
+            <button class="photo__button" type="button" data-lightbox aria-label="Enlarge photo of Mac DeMarco">
+              <img src="assets/img/mac-demarco.jpg" width="900" height="1350" loading="lazy" alt="Portrait of Mac DeMarco">
+            </button>
+          </figure>
+        </li>
+        <li class="artist" data-filter-item>
+          <h3 class="artist__name"><a href="https://linktr.ee/mitski">Mitski</a></h3>
+          <p class="artist__blurb">Visceral art-rock &amp; raw emotional catharsis</p>
+          <figure class="photo">
+            <button class="photo__button" type="button" data-lightbox aria-label="Enlarge photo of Mitski">
+              <img src="assets/img/mitski.jpg" width="521" height="646" loading="lazy" alt="Portrait of Mitski">
+            </button>
+          </figure>
+        </li>
+        <li class="artist" data-filter-item>
+          <h3 class="artist__name"><a href="https://www.beachhousebaltimore.com/">Beach House</a></h3>
+          <p class="artist__blurb">Hypnotic dream-pop &amp; lush atmospheric layers</p>
+          <figure class="photo">
+            <button class="photo__button" type="button" data-lightbox aria-label="Enlarge photo of Beach House">
+              <img src="assets/img/beach-house.jpg" width="250" height="376" loading="lazy" alt="Portrait of Beach House">
+            </button>
+          </figure>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Lightbox: filled in by app.js when a photo is clicked -->
+    <dialog class="lightbox" id="lightbox" aria-label="Enlarged artist photo">
+      <button class="lightbox__close" type="button" aria-label="Close">×</button>
+      <img src="" alt="">
+    </dialog>
+  </main>
+
+  <!-- Newsletter signup doubles as the page footer -->
+  <footer class="band band--framed newsletter">
+    <div class="band__inner">
+      <h2>Subscribe</h2>
+      <p>Enter your email below to receive updates.</p>
+
+      <form class="newsletter__form">
+        <label class="sr-only" for="subscribe-email">Email address</label>
+        <input class="newsletter__input" id="subscribe-email" name="email" type="email"
+               placeholder="Your email address" autocomplete="email" required>
+        <button class="newsletter__button" type="submit">Subscribe</button>
+      </form>
+      <p class="newsletter__status" role="status" aria-live="polite"></p>
+    </div>
+  </footer>
+</body>
+</html>

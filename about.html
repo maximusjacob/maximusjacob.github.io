@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About — pulse / / zero records</title>
+  <meta name="description" content="pulse / / zero is an independent record label built on the friction between analog hardware and modern digital spaces.">
+  <meta name="theme-color" content="#111111">
+  <meta property="og:title" content="About — pulse / / zero records">
+  <meta property="og:description" content="pulse / / zero is an independent record label built on the friction between analog hardware and modern digital spaces.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.ico">
+  <link rel="preload" href="assets/fonts/manrope-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    /* Set the saved/system colour theme before first paint so there is no flash. */
+    try {
+      var t = localStorage.getItem('theme') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-title" href="index.html" rel="home">pulse / / zero records</a>
+
+      <div class="site-header__actions">
+        <nav class="site-nav" aria-label="Main navigation" data-open="false">
+          <button class="site-nav__toggle" type="button" aria-controls="site-nav-links" aria-expanded="false">Menu</button>
+          <ul class="site-nav__links" id="site-nav-links">
+          <li><a href="tour.html">Tour</a></li>
+          <li><a href="artists.html">Artists</a></li>
+          <li><a href="releases.html">Releases</a></li>
+          <li><a href="about.html" aria-current="page">About</a></li>
+          </ul>
+        </nav>
+        <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Dark mode">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <h1 class="sr-only">About pulse / / zero records</h1>
+    <section class="about">
+      <p>pulse / / zero is an independent record label built on the friction between analog hardware and modern digital spaces. We aren’t just curating artists; we are building a sonic architecture. Our roster bridges the gap between intimate bedroom indie-pop and stadium-sized alternative rock. We champion musicians who are obsessive about their tone—whether they are utilizing sprawling virtual instrument libraries or modifying their own hardware with custom guitar bridges and potentiometers. Our mission is to challenge the pristine, over-polished industry standard. We embrace the beautiful imperfections of raw, tactile sound, delivering records that push boundaries and leave a lasting cultural impact.</p>
+    </section>
+  </main>
+
+  <!-- Newsletter signup doubles as the page footer -->
+  <footer class="band band--framed newsletter">
+    <div class="band__inner">
+      <h2>Subscribe</h2>
+      <p>Enter your email below to receive updates.</p>
+
+      <form class="newsletter__form">
+        <label class="sr-only" for="subscribe-email">Email address</label>
+        <input class="newsletter__input" id="subscribe-email" name="email" type="email"
+               placeholder="Your email address" autocomplete="email" required>
+        <button class="newsletter__button" type="submit">Subscribe</button>
+      </form>
+      <p class="newsletter__status" role="status" aria-live="polite"></p>
+    </div>
+  </footer>
+</body>
+</html>

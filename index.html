@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>pulse / / zero records — independent record label</title>
+  <meta name="description" content="pulse / / zero records — independent music, artists, releases and tour dates.">
+  <meta name="theme-color" content="#111111">
+  <meta property="og:title" content="pulse / / zero records — independent record label">
+  <meta property="og:description" content="pulse / / zero records — independent music, artists, releases and tour dates.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.ico">
+  <link rel="preload" href="assets/fonts/manrope-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    /* Set the saved/system colour theme before first paint so there is no flash. */
+    try {
+      var t = localStorage.getItem('theme') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-title" href="index.html" rel="home">pulse / / zero records</a>
+
+      <div class="site-header__actions">
+        <nav class="site-nav" aria-label="Main navigation" data-open="false">
+          <button class="site-nav__toggle" type="button" aria-controls="site-nav-links" aria-expanded="false">Menu</button>
+          <ul class="site-nav__links" id="site-nav-links">
+          <li><a href="tour.html">Tour</a></li>
+          <li><a href="artists.html">Artists</a></li>
+          <li><a href="releases.html">Releases</a></li>
+          <li><a href="about.html">About</a></li>
+          </ul>
+        </nav>
+        <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Dark mode">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <h1 class="sr-only">pulse / / zero records — independent record label</h1>
+
+    <!-- 1. Mission statement -->
+    <section class="band" aria-labelledby="what-is">
+      <div class="band__inner split">
+        <div class="split__text home-statement">
+          <h2 class="eyebrow" id="what-is">“What is <em>pulse / / zero</em>?”</h2>
+          <p class="statement"><em>pulse / / zero is an independent record label and creative collective born out of a desire to push the boundaries of modern analog sound. We represent artists who blur the lines between psychedelic indie, bedroom pop, and alternative rock. Our mission is to challenge the status quo, embrace sonic innovation, and provide a platform for artists to create meaningful, lasting impact through their music. Driven by a vision to inspire change, we deliver records that truly make a difference.</em></p>
+        </div>
+        <figure class="photo photo--portrait photo--studio">
+          <img src="assets/img/studio-desk.jpg" width="493" height="740"
+               alt="A home recording studio with a wooden desk, studio monitors, mixing gear and an acoustic guitar">
+        </figure>
+      </div>
+    </section>
+
+    <!-- 2. Origin story -->
+    <section class="band" aria-labelledby="origin">
+      <div class="band__inner split">
+        <figure class="photo photo--portrait photo--engineer">
+          <img src="assets/img/engineer-mixing.jpg" width="452" height="678" loading="lazy"
+               alt="An audio engineer in headphones working at an analog mixing console">
+        </figure>
+        <div class="split__text story flow">
+          <h2 id="origin">Origin</h2>
+          <p class="italic">The story of pulse / / zero started in a stark concrete room that served a dual purpose: a canvas for heavy, textural mural painting and a late-night workspace for audio engineering. Frustrated by an industry that felt increasingly manufactured, the label was founded as a pure DIY experiment. The early days were defined by obsessive tinkering—tracking automated dialogue replacement for indie films, testing custom-soldered guitar components, and building unique synth patches from scratch.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. How it grew -->
+    <section class="band" aria-labelledby="growth">
+      <div class="band__inner split">
+        <div class="split__text story story--wide">
+          <h2 class="sr-only" id="growth">Growth</h2>
+          <p class="italic">What began as an underground collective of sound designers and visual artists sharing audio stems and post-production techniques quickly caught fire. It evolved into a haven for indie visionaries who wanted total control over their art. Today, pulse / / zero remains firmly rooted in that original, concrete-walled ethos: if the sound you want doesn’t exist yet, you build the tools to create it yourself.</p>
+        </div>
+        <figure class="photo photo--square">
+          <img src="assets/img/control-room.jpg" width="1080" height="1347" loading="lazy"
+               alt="Two musicians in a studio control room beside a large mixing desk">
+        </figure>
+      </div>
+    </section>
+
+    <!-- 4. Press -->
+    <section class="band press" aria-labelledby="press-title">
+      <h2 class="press__title" id="press-title">Press &amp; Reviews</h2>
+      <div class="band__inner split press__list">
+        <figure class="review">
+          <figcaption class="review__name">Tame Impala</figcaption>
+          <blockquote class="review__quote"><p>“Kevin Parker created the modern sonic blueprint for psychedelic indie pop. Currents remains a masterclass in blending analog warmth with stadium-sized hooks, cementing Tame Impala as a defining act of the decade.”</p></blockquote>
+        </figure>
+        <figure class="review">
+          <figcaption class="review__name">Phoebe Bridgers</figcaption>
+          <blockquote class="review__quote"><p>“One of the most sharp-witted and emotionally resonant songwriters of her generation. Bridgers has a unique ability to turn quiet, bedroom-folk introspection into devastating indie-rock anthems.”</p></blockquote>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <!-- Contact details and form double as the home page footer -->
+  <footer class="band band--framed contact" id="contact">
+    <div class="band__inner split">
+      <div class="split__text contact__details">
+        <h2>Contact</h2>
+        <address class="flow">
+          <p>(555) 019-8234<br><a href="mailto:pulsezerolabel@gmail.com">pulsezerolabel@gmail.com</a></p>
+          <p>142 Mercer Street<br>Brooklyn, NY 11211</p>
+        </address>
+      </div>
+
+      <form class="form" id="contact-form" data-to="pulsezerolabel@gmail.com">
+        <div class="form__field">
+          <label class="form__label" for="contact-name">Name</label>
+          <input class="form__input" id="contact-name" name="name" type="text" autocomplete="name">
+        </div>
+        <div class="form__field">
+          <label class="form__label" for="contact-email">Email <small>(required)</small></label>
+          <input class="form__input" id="contact-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="form__field">
+          <label class="form__label" for="contact-message">Message</label>
+          <textarea class="form__input" id="contact-message" name="message" required></textarea>
+        </div>
+        <button class="button button--square" type="submit">Submit</button>
+        <p class="form__status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </footer>
+</body>
+</html>

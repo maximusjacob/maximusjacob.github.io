@@ -1,0 +1,671 @@
+/* ==========================================================================
+   pulse / / zero records — style.css
+   One stylesheet shared by every page.
+
+   Contents
+   1.  Fonts
+   2.  Design tokens (custom properties)
+   3.  Base / reset
+   4.  Accessibility helpers (skip link, screen-reader text, focus)
+   5.  Header and navigation
+   6.  Layout: bands and split columns
+   7.  Typography components
+   8.  Buttons and forms
+   9.  Page: home (index.html)
+   10. Page: artists
+   11. Page: releases
+   12. Page: tour
+   13. Page: sold out
+   14. Newsletter band (footer on most pages)
+   15. Lightbox
+   16. Responsive rules (mobile-first: min-width queries)
+   17. Reduced motion
+   ========================================================================== */
+
+
+/* 1. Fonts ----------------------------------------------------------------
+   Manrope variable font, self-hosted so the site works offline and never
+   leaks requests to a third party. */
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("assets/fonts/manrope-normal.woff2") format("woff2");
+}
+
+
+/* 2. Design tokens --------------------------------------------------------
+   Change a value here and it updates everywhere. */
+:root {
+  /* colour */
+  --ink: #111;
+  --paper: #fff;
+  --muted: #666;
+  --line: rgba(17, 17, 17, 0.16);
+  --accent: #a94735;
+  --header-bg: rgba(255, 255, 255, 0.94);
+  color-scheme: light;
+
+  /* type */
+  --font: "Manrope", system-ui, sans-serif;
+  --fs-base: clamp(1.125rem, 1.125rem + ((1vw - 0.2rem) * 0.392), 1.375rem);
+  --fs-h2: clamp(1.75rem, 1.75rem + ((1vw - 0.2rem) * 0.392), 2rem);
+  --fs-small: 0.875rem;
+
+  /* spacing */
+  --gutter: clamp(30px, 5vw, 50px);      /* page side padding */
+  --space-m: 30px;
+  --space-l: clamp(30px, 5vw, 50px);
+  --space-xl: clamp(70px, 10vw, 140px);
+  --flow: 1.2rem;                        /* default gap between siblings */
+  --col-gap: clamp(22px, 3vw, 48px);     /* gap between columns */
+
+  /* widths */
+  --wide: 1320px;                        /* widest content block */
+  --measure: 645px;                      /* comfortable reading width */
+
+  --radius: 2px;
+}
+
+
+/* Dark theme: same tokens, inverted. Switched by the header toggle (app.js
+   sets data-theme on <html>); every component below reads these variables. */
+:root[data-theme="dark"] {
+  --ink: #f2f0ec;
+  --paper: #111;
+  --muted: #a3a3a3;
+  --line: rgba(242, 240, 236, 0.2);
+  --accent: #e2866f;
+  --header-bg: rgba(17, 17, 17, 0.94);
+  color-scheme: dark;
+}
+
+
+/* 3. Base / reset ---------------------------------------------------------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;             /* keeps anchors clear of the sticky header */
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--fs-base);
+  font-weight: 300;
+  line-height: 1.4;
+  letter-spacing: -0.1px;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: var(--ink); color: var(--paper); }
+
+img { display: block; max-width: 100%; height: auto; }
+
+h1, h2, h3, p, figure, blockquote, ul, address { margin: 0; }
+ul { padding: 0; list-style: none; }
+address { font-style: normal; }
+
+/* Headings share one tight, light voice */
+h1, h2, h3 {
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 1.06;
+  scroll-margin-top: 110px;
+}
+h2 { font-size: var(--fs-h2); }
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.1em;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+a:hover { color: var(--accent); text-decoration: none; }
+
+/* Block gap: anything following something else gets the standard flow space */
+.flow > * + * { margin-top: var(--flow); }
+
+
+/* 4. Accessibility helpers ------------------------------------------------- */
+
+/* Visible only when focused with the keyboard */
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 999;
+  padding: 10px 14px;
+  background: var(--ink);
+  color: var(--paper);
+}
+.skip-link:focus { top: 12px; color: var(--paper); }
+
+/* Hidden visually, still read by screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+
+/* 5. Header and navigation ------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding-inline: var(--gutter);
+  background: var(--header-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header__actions { display: flex; align-items: center; gap: clamp(16px, 2.4vw, 34px); }
+
+/* Light / Dark switch: styled like the nav links so it reads as part of them */
+.theme-toggle {
+  padding: 8px 0;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.theme-toggle:hover { color: var(--accent); }
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  max-width: var(--wide);
+  margin-inline: auto;
+  padding-block: 13px;
+}
+
+.site-title {
+  font-size: clamp(1rem, 1.7vw, 1.35rem);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 1.05;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.site-nav { position: relative; }
+
+/* The "Menu" button only exists on small screens (see section 16) */
+.site-nav__toggle {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 13px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.site-nav__links {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.4vw, 34px);
+}
+
+.site-nav__links a {
+  display: inline-block;
+  padding: 8px 0;
+  border-bottom: 1px solid transparent;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+.site-nav__links a[aria-current="page"] {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+
+/* 6. Layout: bands and split columns ---------------------------------------
+   A "band" is a full-width horizontal slice of a page. Its direct child
+   ".band__inner" keeps the content to the site's maximum width. */
+main { margin-top: var(--flow); }
+
+.band {
+  padding: var(--space-m) var(--gutter);
+}
+.band__inner {
+  max-width: var(--wide);
+  margin-inline: auto;
+}
+.band__inner--wide { max-width: 1340px; }
+
+/* "Framed" bands wear a thick ink border: used for contact and subscribe */
+.band--framed {
+  border: 41px solid var(--ink);
+  border-width: var(--frame, 41px);
+}
+
+/* Two columns that stack on phones. Text columns centre vertically. */
+.split {
+  display: flex;
+  flex-direction: column;
+  gap: var(--col-gap);
+}
+.split > * { min-width: 0; }
+.split__text { align-self: stretch; }
+
+/* Photos used inside a split */
+.photo { overflow: hidden; }
+.photo img { width: 100%; object-fit: cover; }
+.photo--portrait img { aspect-ratio: 3 / 4; }
+.photo--square img { aspect-ratio: 1; }
+
+
+/* 7. Typography components ------------------------------------------------- */
+
+/* Big italic statement paragraph (home page hero, about page) */
+.statement {
+  font-size: var(--fs-h2);
+  font-style: italic;
+  letter-spacing: -0.045em;
+  line-height: 1.06;
+  text-align: center;
+}
+
+.eyebrow {                          /* small label above a statement */
+  font-size: var(--fs-base);
+  font-weight: 400;
+  letter-spacing: -0.1px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.title-bold { font-weight: 700; }   /* headings that were set bold in the design */
+.italic { font-style: italic; }
+.center { text-align: center; }
+
+/* Links inside headings stay bold and underlined, hover to accent */
+.heading-link { font-weight: 700; }
+
+
+/* 8. Buttons and forms ----------------------------------------------------- */
+.button {
+  display: inline-block;
+  padding: 1rem 2.25rem;
+  border: 0;
+  border-radius: 9999px;
+  background: var(--ink);
+  color: var(--paper);
+  font: inherit;
+  font-size: var(--fs-btn, clamp(1rem, 1rem + ((1vw - 0.2rem) * 0.196), 1.125rem));
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+.button:hover {
+  background: color-mix(in srgb, var(--ink) 85%, transparent);
+  color: var(--paper);
+  transform: translateY(-2px);
+}
+.button[disabled] { opacity: 0.6; cursor: default; transform: none; }
+.button--square { border-radius: 0; }
+
+/* Search / filter bar used on artists, releases and tour */
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 1340px;
+  margin: 20px auto 30px;
+  padding-inline: clamp(20px, 4vw, 40px);
+}
+.tools__search {
+  width: min(100%, 390px);
+  padding: 13px 15px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9rem;
+}
+.tools__count { color: var(--muted); font-size: 0.8rem; }
+.tools__empty { display: none; margin: 20px auto; color: var(--muted); }
+
+/* The filter script sets `hidden` on items that do not match */
+[hidden] { display: none !important; }
+
+/* Contact form (home page) */
+.form { display: grid; gap: var(--flow); }
+.form__field { display: grid; gap: 6.4px; }
+.form__label { font-weight: 700; }
+.form__label small { font-size: inherit; font-weight: 300; }
+.form__input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+textarea.form__input { height: 200px; resize: vertical; }
+.form__status { font-size: 0.8em; min-height: 1.4em; }
+.form .button { justify-self: start; }
+
+
+/* 9. Page: home ------------------------------------------------------------ */
+.home-statement { display: flex; flex-direction: column; justify-content: center; }
+.home-statement .photo img { object-position: 50% 49%; }
+.photo--studio img { object-position: 50% 49%; }
+.photo--engineer img { object-position: 50% 38%; }
+
+/* The column stays half-width; only the text inside is held to a narrow measure */
+.story > * { max-width: 460px; }
+.story--wide > * { max-width: 580px; }
+.story h2 { font-weight: 700; }
+.home-statement .statement { margin-top: 16px; }
+
+/* Press & reviews */
+.press {
+  margin-block: var(--space-l);
+  padding-block: 70px;
+}
+.press__title {
+  max-width: 900px;
+  margin-inline: auto;
+  font-weight: 700;
+  text-align: center;
+}
+.press__list { margin-top: var(--space-m); }
+.review { text-align: center; }
+.review__name {
+  font-size: var(--fs-small);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.06;
+}
+.review__quote {
+  max-width: 380px;
+  margin: var(--flow) auto 0;
+  font-size: clamp(21px, 1.314rem + ((1vw - 3.2px) * 1.272), 34px);
+  font-style: italic;
+}
+
+/* Contact band doubles as the home page footer */
+.contact {
+  --frame: 41px;
+  font-size: clamp(1.039rem, 1.039rem + ((1vw - 0.2rem) * 0.88), 1.6rem);
+}
+.contact h2 { font-weight: 400; }
+.contact__details { align-self: flex-start !important; }
+.contact__details > * + * { margin-top: var(--flow); }
+.contact .button { --fs-btn: clamp(0.875rem, 0.875rem + ((1vw - 0.2rem) * 0.353), 1.1rem); }
+
+
+/* 10. Page: artists -------------------------------------------------------- */
+.page-intro {
+  font-size: clamp(16.3px, 1.018rem + ((1vw - 3.2px) * 0.854), 25px);
+  font-style: italic;
+  letter-spacing: -0.045em;
+  line-height: 1.06;
+}
+.artist-grid {
+  display: grid;
+  gap: var(--col-gap);
+  grid-template-columns: 1fr;
+  margin-block: 48px 26px;
+}
+.artist__name {
+  font-size: clamp(1rem, 1rem + ((1vw - 0.2rem) * 0.196), 1.125rem);
+  font-weight: 700;
+}
+.artist__blurb {
+  font-size: clamp(0.875rem, 0.875rem + ((1vw - 0.2rem) * 0.667), 1.3rem);
+  line-height: 1.4;
+}
+.artist .photo { margin-top: 16px; }
+.artist .photo img { aspect-ratio: 2 / 3; }
+
+/* The photo is a button so keyboard users can open the lightbox too */
+.photo__button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+.photo__button img { transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.photo__button:hover img { transform: scale(1.025); }
+
+
+/* 11. Page: releases ------------------------------------------------------- */
+.release { padding-block: var(--space-m); }
+.release__body > * { max-width: 460px; }
+.release__title {
+  font-size: clamp(26.5px, 1.654rem + ((1vw - 3.2px) * 1.817), 45px);
+  font-weight: 700;
+}
+.release__text {
+  font-size: clamp(1.502rem, 1.502rem + ((1vw - 0.2rem) * 1.565), 2.5rem);
+  line-height: 1.4;
+}
+
+
+/* 12. Page: tour ----------------------------------------------------------- */
+.band--tour { padding-top: var(--space-l); }
+.page-title {
+  font-size: clamp(33.4px, 2.089rem + ((1vw - 3.2px) * 2.606), 60px);
+  font-weight: 700;
+}
+.show-list { margin-top: 10px; }
+.show {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block: 32px;
+  border-bottom: 1px solid var(--line);
+}
+.show__venue { font-size: var(--fs-base); font-weight: 700; line-height: 1.06; }
+.show__meta {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+
+/* 13. Page: sold out ------------------------------------------------------- */
+.soldout {
+  width: min(var(--measure), 100% - 2 * var(--gutter));
+  margin: var(--space-xl) auto;
+  padding: var(--space-l);
+  text-align: center;
+}
+.soldout__title {
+  font-size: clamp(4.301rem, 4.301rem + ((1vw - 0.2rem) * 7.998), 9.4rem);
+  font-weight: 400;
+  letter-spacing: -0.1px;
+  line-height: 1.4;
+}
+.soldout__text { margin-top: var(--flow); font-style: italic; }
+
+
+/* About page body copy */
+.about {
+  max-width: calc(var(--measure) + 2 * var(--gutter));   /* reading width + side padding */
+  margin-inline: auto;
+  padding: 0 var(--gutter) var(--space-l);
+}
+.about p { font-style: italic; }
+
+
+/* 14. Newsletter band -----------------------------------------------------
+   Used as the <footer> of every page except home. */
+.newsletter {
+  --frame: 50px;
+  padding-block: var(--space-xl);
+  text-align: center;
+}
+.newsletter h2 + p { margin-top: var(--flow); }
+.newsletter__form {
+  display: flex;
+  width: min(100%, 375px);
+  margin: var(--flow) auto 0;
+}
+.newsletter__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 15px 23px;
+  border: 1px solid #767676;
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 16px;
+}
+.newsletter__button {
+  flex: none;
+  padding: 15px 23px;
+  border: 1px solid transparent;
+  background: var(--ink);
+  color: var(--paper);
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.newsletter__button:hover { background: color-mix(in srgb, var(--ink) 85%, transparent); }
+.newsletter__status { margin-top: 12px; font-size: 14px; }
+
+
+/* 15. Lightbox (artist photos) --------------------------------------------- */
+.lightbox {
+  max-width: min(92vw, 900px);
+  max-height: 92vh;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+.lightbox::backdrop { background: rgba(17, 17, 17, 0.88); }
+.lightbox img { max-height: 88vh; width: auto; margin-inline: auto; }
+.lightbox__close {
+  position: absolute;
+  top: -44px;
+  right: 0;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: transparent;
+  color: var(--paper);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+
+/* 16. Responsive rules ----------------------------------------------------
+   Mobile-first: the rules above are the phone layout; each query below adds
+   to it as the screen gets wider. */
+
+/* Phones only: collapse the navigation into a "Menu" button */
+@media (max-width: 760px) {
+  .site-nav__toggle { display: inline-flex; }
+  .site-header__actions { gap: 14px; }
+  .site-nav__links {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: calc(100% + 13px);
+    min-width: 210px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 10px 18px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+  }
+  .site-nav[data-open="true"] .site-nav__links { display: flex; }
+  .site-nav__links a { padding: 13px 2px; border-bottom: 1px solid var(--line); }
+  .site-nav__links li:last-child a { border-bottom: 0; }
+
+  .tools { flex-direction: column; align-items: flex-start; margin-block: 16px 22px; padding-inline: 20px; }
+  .tools__search { width: 100%; }
+
+  .show { flex-wrap: wrap; padding-block: 22px; }
+  .show__venue { font-size: 1.125rem; }
+}
+
+/* Small phones: stack the newsletter field and button so nothing is cut off */
+@media (max-width: 480px) {
+  .newsletter__form { flex-wrap: wrap; }
+  .newsletter__input { flex-basis: 100%; }
+  .newsletter__button { flex: 1 1 100%; padding-block: 15px; }
+}
+
+/* Tablets and up: columns sit side by side */
+@media (min-width: 782px) {
+  .split { flex-direction: row; }
+  .split > * { flex: 1 1 0; }
+  .split__text { align-self: center; }
+  .site-header__inner { padding-block: 17px; }
+}
+
+@media (min-width: 600px) {
+  .artist-grid { grid-template-columns: repeat(2, 1fr); row-gap: 51px; }
+}
+@media (min-width: 1000px) {
+  .artist-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+
+/* 17. Reduced motion ------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}

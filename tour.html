@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tour Dates — pulse / / zero records</title>
+  <meta name="description" content="Upcoming pulse / / zero tour dates across North America, Europe, Asia, Oceania and South America.">
+  <meta name="theme-color" content="#111111">
+  <meta property="og:title" content="Tour Dates — pulse / / zero records">
+  <meta property="og:description" content="Upcoming pulse / / zero tour dates across North America, Europe, Asia, Oceania and South America.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.ico">
+  <link rel="preload" href="assets/fonts/manrope-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    /* Set the saved/system colour theme before first paint so there is no flash. */
+    try {
+      var t = localStorage.getItem('theme') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-title" href="index.html" rel="home">pulse / / zero records</a>
+
+      <div class="site-header__actions">
+        <nav class="site-nav" aria-label="Main navigation" data-open="false">
+          <button class="site-nav__toggle" type="button" aria-controls="site-nav-links" aria-expanded="false">Menu</button>
+          <ul class="site-nav__links" id="site-nav-links">
+          <li><a href="tour.html" aria-current="page">Tour</a></li>
+          <li><a href="artists.html">Artists</a></li>
+          <li><a href="releases.html">Releases</a></li>
+          <li><a href="about.html">About</a></li>
+          </ul>
+        </nav>
+        <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Dark mode">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="band band--tour" aria-labelledby="tour-title">
+      <div class="band__inner band__inner--wide">
+        <h1 class="page-title" id="tour-title">Tour Dates</h1>
+      <div class="tools">
+        <input class="tools__search" id="tour-search" type="search" placeholder="Search venue or city…"
+               aria-label="Search venue or city" autocomplete="off" data-filter data-filter-label="show">
+        <p class="tools__count" id="tour-search-count" aria-live="polite">15 shows</p>
+      </div>
+      <p class="tools__empty" id="tour-search-empty">No shows match that search.</p>
+      </div>
+
+      <ul class="band__inner show-list">
+        <li class="show" data-filter-item>
+          <div>
+            <h2 class="show__venue">Red Rocks Amphitheatre</h2>
+            <p class="show__meta"><time datetime="2026-11-16">Nov 16, 2026</time> — Morrison, Colorado, USA</p>
+          </div>
+          <a class="button" href="sold-out.html" aria-label="View ticket status for Red Rocks Amphitheatre">Ticket status</a>
+        </li>
+        <li class="show" data-filter-item>
+          <div>
+            <h2 class="show__venue">O2 Academy Brixton</h2>
+            <p class="show__meta"><time datetime="2026-11-19">Nov 19, 2026</time> — London, United Kingdom</p>
+          </div>
+          <a class="button" href="sold-out.html" aria-label="View ticket status for O2 Academy Brixton">Ticket status</a>
+        </li>
+        <li class="show" data-filter-item>
+          <div>
+            <h2 class="show__venue">Nippon Budokan</h2>
+            <p class="show__meta"><time datetime="2026-11-22">Nov 22, 2026</time> — Tokyo, Japan</p>
+          </div>
+          <a class="button" href="sold-out.html" aria-label="View ticket status for Nippon Budokan">Ticket status</a>
+        </li>
+        <li class="show" data-filter-item>
+          <div>
+            <h2 class="show__venue">The Fillmore</h2>
+            <p class="show__meta"><time datetime="2026-11-24">Nov 24, 2026</time> — San Francisco, California, USA</p>
+          </div>
+          <a class="button" href="sold-out.html" aria-label="View ticket status for The Fillmore">Ticket status</a>
+        </li>
+        <li class="show" data-filter-item>
+          <div>
+            <h2 class="show__venue">Paradiso</h2>
+            <p class="show__meta"><time datetime="2026-11-26">Nov 26, 2026</time> — Amsterdam, Netherlands</p>
+          </div>
+          <a class="button" href="sold-out.html" aria-label="View ticket status for Paradiso">Ticket status</a>
+        </li>
+        <li class="show" data-filter-item>
+          <div>
+            <h2 class="show__venue">The Danforth Music Hall</h2>
+            <p class="show__meta"><time datetime="2026-12-07">Dec 7, 2026</time> — Toronto, ON</p>
+          </div>
+          <a class="button" href="sold-out.html" aria-label="View ticket status for The Danforth Music Hall">Ticket status</a>
+        </li>
+        <li class="show" data-filter-item>
+          <div>
+            <h2 class="show__venue">Ryman Auditorium</h2>
+            <p class="show__meta"><time datetime="2026-12-11">Dec 11, 2026</time> — Nashville, TN</p>
+          </div>
+          <a class="button" href="sold-out.html" aria-label="View ticket status for Ryman Auditorium">Ticket status</a>
+        </li>
+        <li class="show" data-filter-item>
+          <div>
+            <h2 class="show__venue">L’Olympia</h2>
+            <p class="show__meta"><time datetime="2026-12-15">Dec 15, 2026</time> — Paris, FR</p>
+          </div>
+          <a class="button" href="sold-out.html" aria-label="View ticket status for L’Olympia">Ticket status</a>
+        </li>
+        <li class="show" data-filter-item>
+          <div>
+            <h2 class="show__venue">Huxley’s Neue Welt</h2>
+            <p class="show__meta"><time datetime="2026-12-19">Dec 19, 2026</time> — Berlin, DE</p>
+          </div>
+          <a class="button" href="sold-out.html" aria-label="View ticket status for Huxley’s Neue Welt">Ticket status</a>
+        </li>
+        <li class="show" data-filter-item>
+          <div>
+            <h2 class="show__venue">Hordern Pavilion</h2>
+            <p class="show__meta"><time datetime="2026-12-23">Dec 23, 2026</time> — Sydney, AU</p>
+          </div>
+          <a class="button" href="sold-out.html" aria-label="View ticket status for Hordern Pavilion">Ticket status</a>
+        </li>
+        <li class="show" data-filter-item>
+          <div>
+            <h2 class="show__venue">Coliseo MedPlus</h2>
+            <p class="show__meta"><time datetime="2027-01-16">Jan 16, 2027</time> — Bogotá, CO</p>
+          </div>
+          <a class="button" href="sold-out.html" aria-label="View ticket status for Coliseo MedPlus">Ticket status</a>
+        </li>
+        <li class="show" data-filter-item>
+          <div>
+            <h2 class="show__venue">Estadio Bicentenario La Florida</h2>
+            <p class="show__meta"><time datetime="2027-01-19">Jan 19, 2027</time> — Santiago, CL</p>
+          </div>
+          <a class="button" href="sold-out.html" aria-label="View ticket status for Estadio Bicentenario La Florida">Ticket status</a>
+        </li>
+        <li class="show" data-filter-item>
+          <div>
+            <h2 class="show__venue">Pedreira Paulo Leminski</h2>
+            <p class="show__meta"><time datetime="2027-01-22">Jan 22, 2027</time> — Curitiba, BR</p>
+          </div>
+          <a class="button" href="sold-out.html" aria-label="View ticket status for Pedreira Paulo Leminski">Ticket status</a>
+        </li>
+        <li class="show" data-filter-item>
+          <div>
+            <h2 class="show__venue">Farmasi Arena</h2>
+            <p class="show__meta"><time datetime="2027-01-24">Jan 24, 2027</time> — Rio De Janeiro, BR</p>
+          </div>
+          <a class="button" href="sold-out.html" aria-label="View ticket status for Farmasi Arena">Ticket status</a>
+        </li>
+        <li class="show" data-filter-item>
+          <div>
+            <h2 class="show__venue">Allianz Parque</h2>
+            <p class="show__meta"><time datetime="2027-01-26">Jan 26, 2027</time> — São Paulo, BR</p>
+          </div>
+          <a class="button" href="sold-out.html" aria-label="View ticket status for Allianz Parque">Ticket status</a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- Newsletter signup doubles as the page footer -->
+  <footer class="band band--framed newsletter">
+    <div class="band__inner">
+      <h2>Subscribe</h2>
+      <p>Enter your email below to receive updates.</p>
+
+      <form class="newsletter__form">
+        <label class="sr-only" for="subscribe-email">Email address</label>
+        <input class="newsletter__input" id="subscribe-email" name="email" type="email"
+               placeholder="Your email address" autocomplete="email" required>
+        <button class="newsletter__button" type="submit">Subscribe</button>
+      </form>
+      <p class="newsletter__status" role="status" aria-live="polite"></p>
+    </div>
+  </footer>
+</body>
+</html>
